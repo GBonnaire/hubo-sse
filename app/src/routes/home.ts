@@ -53,6 +53,7 @@ function renderPage(status: GlobalStatus, redis: ServiceStatus, database: Servic
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="refresh" content="10" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Hubo — Hub SSE multi-tenant</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -141,6 +142,7 @@ export async function homeRoutes(
 
     return reply
       .header('Content-Type', 'text/html; charset=utf-8')
+      .header('X-Robots-Tag', 'noindex, nofollow')
       .send(renderPage(status, redis, database, VERSION))
   })
 }
